@@ -1,0 +1,16 @@
+# For the public site when a host reads .htaccess (Hostinger, ownit24.store); GitHub Pages and the Mac app ignore it.
+# Correct types, so browsers compile the code runners' WebAssembly directly and play lecture audio.
+AddType application/wasm .wasm
+AddType audio/mp4 .m4a
+AddType application/json .json
+
+<IfModule mod_headers.c>
+  # Built files have a content hash in their name: cache them for a year.
+  <FilesMatch "\.(js|css|wasm|woff2|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # The page and the course data change with every publish: always check for a newer copy.
+  <FilesMatch "(\.html|\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
